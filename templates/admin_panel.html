@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <title>Panel Administratora</title>
+</head>
+<body style="font-family: Arial; padding: 20px;">
+    <h2>Witaj, {{ username }} (Panel Administratora)</h2>
+    <a href="/logout">Wyloguj się</a>
+    <hr>
+    
+    <h3>Sterowanie systemem</h3>
+    <p>Stan systemu: <strong>{% if armed %}UZBROJONY (Czuwa){% else %}ROZBROJONY{% endif %}</strong></p>
+    <form action="/toggle_alarm" method="POST">
+        <button type="submit" style="padding: 10px; background: {% if armed %}red{% else %}green{% endif %}; color: white;">
+            {% if armed %}Rozbrój Alarm{% else %}Uzbrój Alarm{% endif %}
+        </button>
+    </form>
+    
+    <hr>
+    <h3>Historia zdarzeń</h3>
+    <table border="1" cellpadding="5" style="border-collapse: collapse; width: 100%;">
+        <tr>
+            <th>Czas</th>
+            <th>Typ</th>
+            <th>Opis</th>
+        </tr>
+        {% for event in events %}
+        <tr>
+            <td>{{ event.timestamp }}</td>
+            <td>{{ event.event_type }}</td>
+            <td>{{ event.description }}</td>
+        </tr>
+        {% endfor %}
+    </table>
+</body>
+</html>

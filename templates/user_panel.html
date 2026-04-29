@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <title>Panel Użytkownika</title>
+</head>
+<body style="font-family: Arial; padding: 20px;">
+    <h2>Witaj, {{ username }} (Panel Użytkownika)</h2>
+    <p>Stan systemu: <strong>{% if armed %}UZBROJONY (Czuwa){% else %}ROZBROJONY{% endif %}</strong></p>
+    
+    <form action="/toggle_alarm" method="POST">
+        <button type="submit" style="padding: 10px; background: {% if armed %}red{% else %}green{% endif %}; color: white;">
+            {% if armed %}Rozbrój Alarm{% else %}Uzbrój Alarm{% endif %}
+        </button>
+    </form>
+    
+    <br><br>
+    <a href="/logout">Wyloguj się</a>
+</body>
+</html>
